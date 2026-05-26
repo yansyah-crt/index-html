@@ -1,190 +1,311 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasir Simple</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:sans-serif;background:#f5f5f5;display:flex;justify-content:center;padding:20px;min-height:100vh}
-.wrap{display:grid;grid-template-columns:1fr 280px;gap:0;border:1px solid #ddd;border-radius:10px;overflow:hidden;width:100%;max-width:800px;background:#fff}
-.left{padding:14px;background:#f9f9f9}
-.search{width:100%;padding:8px 10px;margin-bottom:12px;border:1px solid #ddd;border-radius:6px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-.pcard{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px 8px;cursor:pointer;text-align:center;transition:border-color 0.15s}
-.pcard:hover{border-color:#333}
-.pname{font-size:12px;font-weight:600;color:#222;margin-bottom:2px}
-.pprice{font-size:11px;color:#777}
-.right{display:flex;flex-direction:column;border-left:1px solid #ddd;background:#fff}
-.cart-head{padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
-.cart-title{font-weight:600;font-size:14px}
-.clr{font-size:11px;color:#999;cursor:pointer;border:none;background:none;font-family:inherit}
-.clr:hover{color:#e00}
-.items{flex:1;overflow-y:auto;padding:8px 12px;min-height:180px;max-height:280px}
-.empty{color:#bbb;font-size:12px;padding:30px 0;text-align:center}
-.item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0;gap:6px}
-.iname{font-size:12px;color:#222;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iqty{display:flex;align-items:center;gap:4px}
-.qb{width:20px;height:20px;border:1px solid #ddd;border-radius:4px;background:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#555;line-height:1}
-.qb:hover{border-color:#333;color:#000}
-.qn{font-size:12px;min-width:18px;text-align:center}
-.isubt{font-size:11px;color:#666;white-space:nowrap}
-.totals{padding:10px 12px;border-top:1px solid #ddd;display:flex;flex-direction:column;gap:5px}
-.trow{display:flex;justify-content:space-between;font-size:12px;color:#777}
-.trow.grand{font-size:15px;font-weight:700;color:#111;padding-top:6px;border-top:1px solid #ddd;margin-top:2px}
-.pay-area{padding:12px;border-top:1px solid #ddd;display:flex;flex-direction:column;gap:7px}
-.cash-row{display:flex;align-items:center;gap:6px}
-.cash-row label{font-size:12px;color:#777;white-space:nowrap}
-.cash-row input{flex:1;font-size:13px;text-align:right;padding:6px 8px;border:1px solid #ddd;border-radius:6px;width:0}
-.change-row{font-size:12px;display:flex;justify-content:space-between;color:#777}
-.change-val{font-weight:600;color:#2a7}
-.change-val.neg{color:#e44}
-.pay-btn{width:100%;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:#111;color:#fff;border:none;border-radius:8px;cursor:pointer}
-.pay-btn:disabled{opacity:0.25;cursor:not-allowed}
-.pay-btn:not(:disabled):hover{background:#333}
-.toast{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:600;text-align:center;display:none}
-.toast.ok{background:#e6f7ee;color:#1a7a40;border:1px solid #a0d9b8}
-.toast.err{background:#fdecea;color:#c0392b;border:1px solid #f0b0a8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHEYGAN</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7fff9;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(120deg, #00ff99, #007f3f);
+      color: white;
+      text-align: center;
+      padding: 20px 30px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1em;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      background: white;
+    }
+
+    .hero img {
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin: 20px;
+    }
+
+    .hero-content {
+      max-width: 500px;
+      margin: 20px;
+    }
+
+    .hero-content h2 {
+      color: #007f3f;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #00ff99, #00c96b);
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #00e68a, #008f52);
+      transform: translateY(-3px);
+    }
+
+    .benefits {
+      background: #f0fff5;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .benefits h3 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      color: #007f3f;
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .benefit {
+      background: #ffffff;
+      border: 2px solid #ccffe1;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .benefit:hover {
+      transform: translateY(-5px);
+      border-color: #00ff99;
+    }
+
+    .benefit h4 {
+      color: #00c96b;
+      margin-bottom: 10px;
+    }
+
+    
+    .testimoni {
+      background: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .testimoni h3 {
+      font-size: 1.8em;
+      color: #007f3f;
+      margin-bottom: 40px;
+    }
+
+    .testimoni-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .testimoni-card {
+      background: #f0fff5;
+      border: 2px solid #b2f5ce;
+      border-radius: 12px;
+      width: 280px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .testimoni-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .testimoni-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #00ff99;
+      backdrop-filter: blur(8px);
+    }
+
+    .testimoni-card h4 {
+      color: #007f3f;
+      margin: 10px 0 5px;
+    }
+
+    .testimoni-card p {
+      font-size: 0.95em;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .cta {
+      background: linear-gradient(120deg, #007f3f, #00c96b);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .cta input[type="text"] {
+      padding: 10px;
+      width: 250px;
+      border-radius: 6px;
+      border: none;
+      margin-right: 10px;
+      outline: none;
+    }
+
+    .cta button {
+      padding: 10px 20px;
+      background: #00ff99;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      color: #00331a;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .cta button:hover {
+      background: #00cc77;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background: #00331a;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    @media(max-width:768px) {
+      .hero {
+        flex-direction: column;
+      }
+      .hero img {
+        width: 80%;
+      }
+      .cta input[type="text"] {
+        width: 80%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="left">
-    <input class="search" placeholder="Cari produk..." oninput="filterProd(this.value)">
-    <div class="grid" id="pgrid"></div>
-  </div>
-  <div class="right">
-    <div class="cart-head">
-      <span class="cart-title">Keranjang</span>
-      <button class="clr" onclick="clearCart()">Hapus semua</button>
+
+  <header>
+    <h1>WheyGan</h1>
+    <p>Bangun otot lebih cepat dengan Whey Protein premium yang membantu pemulihan dan pertumbuhan otot maksimal.</p>
+  </header>
+
+  <section class="hero">
+    <img src="whey.jpg" alt="Whey Protein">
+    <div class="hero-content">
+      <h2>Tingkatkan Performa dan Daya Tahan Tubuh Anda</h2>
+      <p>WheyGan dirancang untuk atlet dan fitness enthusiast yang ingin hasil maksimal. Mengandung 22g protein murni per saji dengan rasa lezat dan mudah larut.</p>
+      <a href="#form-section" class="btn">Coba Sekarang</a>
     </div>
-    <div class="items" id="items"><div class="empty">Belum ada item</div></div>
-    <div class="totals">
-      <div class="trow"><span>Subtotal</span><span id="subt">Rp 0</span></div>
-      <div class="trow"><span>PPN 11%</span><span id="tax">Rp 0</span></div>
-      <div class="trow grand"><span>Total</span><span id="grand">Rp 0</span></div>
-    </div>
-    <div class="pay-area">
-      <div class="cash-row">
-        <label>Bayar Rp</label>
-        <input type="number" id="paid" placeholder="0" oninput="calcChange()" min="0">
+  </section>
+
+  <section class="benefits">
+    <h3>Kenapa Memilih WheyGan?</h3>
+    <div class="benefit-list">
+      <div class="benefit">
+        <h4>⚡ 22g Protein</h4>
+        <p>Membantu pembentukan dan pemulihan otot secara optimal.</p>
       </div>
-      <div class="change-row">
-        <span>Kembalian</span>
-        <span class="change-val" id="chgval">—</span>
+      <div class="benefit">
+        <h4>⚡ Cepat Diserap</h4>
+        <p>Formula isolat dengan penyerapan tinggi untuk hasil cepat.</p>
       </div>
-      <button class="pay-btn" id="paybtn" onclick="processPayment()" disabled>Proses Pembayaran</button>
-      <div class="toast" id="toast"></div>
+      <div class="benefit">
+        <h4>😋 Rasa Lezat</h4>
+        <p>Rasa cokelat dan vanilla premium tanpa gula tambahan.</p>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
+  <section class="testimoni">
+    <h3>Apa Kata Mereka Tentang WheyGan?</h3>
+    <div class="testimoni-container">
+      <div class="testimoni-card">
+        <img src="arid.jpg" alt="Testimoni 1">
+        <h4>Aried,jonggol</h4>
+        <p>“Baru 2 minggu konsumsi WheyGan, otot mulai terbentuk dan stamina meningkat banget. Rasa cokelatnya juga enak banget!”</p>
+      </div>
 
-<script>
-const products = [
-  {id:1, name:'kontol goreng',   price:18000},
-  {id:2, name:'Mie Goreng',    price:15000},
-  {id:3, name:'Ayam Bakar',    price:25000},
-  {id:4, name:'Gado-Gado',     price:16000},
-  {id:5, name:'Es Teh',        price:5000},
-  {id:6, name:'Kopi',          price:8000},
-  {id:7, name:'Jus Jeruk',     price:10000},
-  {id:8, name:'Bakso',         price:14000},
-  {id:9, name:'Pisang Goreng', price:8000},
-  {id:10,name:'Tempe Goreng',  price:6000},
-];
+  </section>
 
-const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-let cart = [];
-let grand = 0;
+ 
+  <section id="form-section" class="cta">
+    <h3>Ucapan Spesial dari WheyGan 💚</h3>
+    <p>Masukkan nama Anda untuk menerima ucapan khusus dari kami!</p>
+    <form id="ucapanForm">
+      <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+      <button type="submit">Kirim</button>
+    </form>
+    <p id="pesanUcapan" style="margin-top:15px; font-weight:600; font-size:1.1em;"></p>
+  </section>
 
-function filterProd(q) {
-  const f = products.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
-  renderProds(f);
-}
+  <footer>
+    <p>© 2025 WheyGan Indonesia. Semua hak dilindungi.</p>
+  </footer>
 
-function renderProds(list) {
-  document.getElementById('pgrid').innerHTML = (list || products).map(p =>
-    `<div class="pcard" onclick="addItem(${p.id})">
-      <div class="pname">${p.name}</div>
-      <div class="pprice">${fmt(p.price)}</div>
-    </div>`
-  ).join('');
-}
+  <script>
+    document.getElementById("ucapanForm").addEventListener("submit", function(e) {
+      e.preventDefault();
 
-function addItem(id) {
-  const p = products.find(x => x.id === id);
-  const ex = cart.find(c => c.id === id);
-  if (ex) ex.qty++;
-  else cart.push({...p, qty: 1});
-  render();
-}
+      const nama = document.getElementById("nama").value.trim();
+      const pesan = document.getElementById("pesanUcapan");
 
-function changeQty(id, d) {
-  const i = cart.findIndex(c => c.id === id);
-  if (i < 0) return;
-  cart[i].qty += d;
-  if (cart[i].qty <= 0) cart.splice(i, 1);
-  render();
-}
+      if (nama === "") {
+        pesan.style.color = "yellow";
+        pesan.textContent = "Silakan masukkan nama Anda terlebih dahulu 💬";
+      } else {
+        pesan.style.color = "#00ff99";
+        pesan.textContent = Terima kasih, ${nama}! 💪 Semoga WheyGan membantu kamu mencapai tubuh ideal dan penuh energi!;
+        document.getElementById("ucapanForm").reset();
+      }
+    });
+  </script>
 
-function clearCart() { cart = []; render(); }
-
-function render() {
-  const el = document.getElementById('items');
-  if (!cart.length) {
-    el.innerHTML = '<div class="empty">Belum ada item</div>';
-  } else {
-    el.innerHTML = cart.map(c => `
-      <div class="item">
-        <span class="iname">${c.name}</span>
-        <div class="iqty">
-          <button class="qb" onclick="changeQty(${c.id},-1)">−</button>
-          <span class="qn">${c.qty}</span>
-          <button class="qb" onclick="changeQty(${c.id},1)">+</button>
-        </div>
-        <span class="isubt">${fmt(c.price * c.qty)}</span>
-      </div>`).join('');
-  }
-
-  const sub = cart.reduce((s, c) => s + c.price * c.qty, 0);
-  const tax = sub * 0.11;
-  grand = sub + tax;
-
-  document.getElementById('subt').textContent = fmt(sub);
-  document.getElementById('tax').textContent = fmt(tax);
-  document.getElementById('grand').textContent = fmt(grand);
-  document.getElementById('paid').value = '';
-  document.getElementById('chgval').textContent = '—';
-  document.getElementById('chgval').className = 'change-val';
-  document.getElementById('paybtn').disabled = !cart.length;
-}
-
-function calcChange() {
-  const paid = parseFloat(document.getElementById('paid').value) || 0;
-  const chg = paid - grand;
-  const el = document.getElementById('chgval');
-  if (!paid) { el.textContent = '—'; el.className = 'change-val'; return; }
-  el.textContent = fmt(Math.abs(chg));
-  el.className = 'change-val' + (chg < 0 ? ' neg' : '');
-}
-
-function processPayment() {
-  const paid = parseFloat(document.getElementById('paid').value) || 0;
-  if (paid < grand) { showToast('Uang bayar kurang!', true); return; }
-  showToast('Transaksi berhasil!');
-  clearCart();
-  document.getElementById('paid').value = '';
-}
-
-function showToast(msg, err) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast ' + (err ? 'err' : 'ok');
-  t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2000);
-}
-
-renderProds();
-</script>
 </body>
 </html>
